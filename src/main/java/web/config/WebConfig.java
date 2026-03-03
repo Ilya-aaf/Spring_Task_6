@@ -40,6 +40,7 @@ public class WebConfig implements WebMvcConfigurer {
         return engine;
     }
 
+    @Override
     public void configureViewResolvers(ViewResolverRegistry registry) {
         ThymeleafViewResolver resolver = new ThymeleafViewResolver();
         resolver.setTemplateEngine(templateEngine());
