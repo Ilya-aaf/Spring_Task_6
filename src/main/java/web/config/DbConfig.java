@@ -1,6 +1,5 @@
 package web.config;
 
-import org.hibernate.Hibernate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -8,7 +7,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.env.Environment;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
-import org.springframework.orm.hibernate5.HibernateJdbcException;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
@@ -37,7 +35,7 @@ public class DbConfig {
         dataSource.setDriverClassName(env.getRequiredProperty("db.driver"));
         dataSource.setPassword(env.getProperty("db.password"));
         dataSource.setUrl(env.getProperty("db.url"));
-        dataSource.setUsername("db.use");
+        dataSource.setUsername(env.getProperty("db.username"));
 
         return dataSource;
     }
@@ -46,7 +44,7 @@ public class DbConfig {
     public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
         LocalContainerEntityManagerFactoryBean manager = new LocalContainerEntityManagerFactoryBean();
         manager.setDataSource(getDataSource());
-        manager.setPackagesToScan("wed.model");
+        manager.setPackagesToScan("web.model");
 
         HibernateJpaVendorAdapter vendorAdapter = new HibernateJpaVendorAdapter();
         manager.setJpaVendorAdapter(vendorAdapter);

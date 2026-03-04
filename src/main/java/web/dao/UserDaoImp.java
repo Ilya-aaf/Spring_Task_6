@@ -14,7 +14,7 @@ public class UserDaoImp implements UserDao {
     private EntityManager entityManager;
 
     @Override
-    public void add(User user) {
+    public void saveUser(User user) {
         entityManager.persist(user);
 
     }
@@ -33,7 +33,7 @@ public class UserDaoImp implements UserDao {
     @Override
     public void delete(Long id) {
         User user = entityManager.find(User.class, id);
-        if (user != null) {
+        if (user.getId() != null) {
             entityManager.remove(user);
         }
 

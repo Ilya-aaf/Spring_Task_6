@@ -20,8 +20,8 @@ public class UserServiceImp implements UserService {
 
     @Transactional
     @Override
-    public void add(User user) {
-        userDao.add(user);
+    public void saveUser(User user) {
+        userDao.saveUser(user);
 
     }
 
